@@ -66,13 +66,23 @@ export default async function FicheExperience({ params }: PageProps<"/experience
     },
   };
 
-  const achat = ouvert ? (
+  // Un seul formulaire d'achat (case CGV et renonciation, puis paiement), en bas de la fiche, après la lecture ;
+  // en haut, le prix et un bouton qui y descend (demande d'Alexis, 2026-11-28 : la case en double faisait trop).
+  const achatBas = ouvert ? (
     <FormulaireAchat action={acheter.bind(null, e.slug)} prix={e.prix} />
   ) : (
     <div className="fiche-achat">
       <span className="prix">{e.prix}</span>
       <span className="btn btn-plein inactif" aria-disabled="true">Achat bientôt disponible</span>
     </div>
+  );
+  const achatHaut = ouvert ? (
+    <div className="fiche-achat">
+      <span className="prix">{e.prix}</span>
+      <a className="btn btn-plein" href="#acheter">Acheter cette expérience</a>
+    </div>
+  ) : (
+    achatBas
   );
 
   return (
@@ -89,7 +99,7 @@ export default async function FicheExperience({ params }: PageProps<"/experience
               <span className="caps">Expérience · {e.duree}</span>
               <h1>{e.titre}</h1>
               <p className="sous-titre">{e.resume}</p>
-              {achat}
+              {achatHaut}
             </div>
           </div>
         </section>
@@ -129,11 +139,11 @@ export default async function FicheExperience({ params }: PageProps<"/experience
           </div>
         </section>
 
-        <section className="fiche-fin grain">
+        <section className="fiche-fin grain" id="acheter">
           <div className="wrap revele">
             <span className="caps">{e.titre} · {e.duree}</span>
             <p className="sous-titre">{e.resume}</p>
-            {achat}
+            {achatBas}
             <p className="essai">Envie d’essayer d’abord&nbsp;? <Link href="/inscription">L’expérience découverte est gratuite</Link></p>
           </div>
         </section>

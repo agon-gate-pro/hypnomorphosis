@@ -319,7 +319,11 @@ ul.acces b { font-weight: 500; color: var(--encre); }
 .fiche-achat .renonciation a { color: var(--olive); text-decoration: underline; text-underline-offset: 3px; }
 .fiche-achat .renonciation input { flex: none; width: 20px; height: 20px; margin-top: 2px; accent-color: var(--olive); cursor: pointer; }
 .fiche-achat .achat-erreur { flex-basis: 100%; color: #8a4b36; font-size: 15px; }
+/* bas de fiche : prix et bouton sur une ligne, la case en dessous, centrée */
 .fiche-fin .fiche-achat .renonciation { margin: 0 auto; }
+.fiche-achat .renonciation-ligne { flex-basis: 100%; display: flex; }
+.fiche-fin .fiche-achat .renonciation-ligne { justify-content: center; }
+.fiche-fin { scroll-margin-top: 64px; }
 .fiche-fin .essai { margin-top: 26px; color: var(--gris); font-size: 15.5px; }
 .fiche-fin .essai a { color: var(--olive); border-bottom: 1px solid var(--dore); }
 
