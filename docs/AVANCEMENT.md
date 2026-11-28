@@ -76,7 +76,9 @@
 - 2026-11-15 : réponse d'Alexis à Bérénice envoyée (`docs/Echange Mail 14.txt`) : retours intégrés, domaine et Stripe confiés à Guillaume (Madus), question « réservé aux adultes ? » posée. Les 5 aperçus v2 des e-mails lui ont été transférés depuis contact@agon-gate.com : validation finale des textes attendue.
 - 2026-11-16 : public adulte, réponse de Bérénice du 2026-11-15 ; points 1 à 4 validés par Alexis (pas de mention sur la création de compte). CGV : expériences réservées aux personnes majeures (article 2), compte et achat réservés aux majeurs, la création du compte valant confirmation (article 3). Avertissement : « Elles s'adressent aux adultes (18 ans et plus). » Confidentialité : site non destiné aux mineurs, compte d'un mineur supprimé sur demande. Case d'achat et de prolongation : « J'ai 18 ans ou plus, j'accepte les conditions générales de vente… ». Ni date de naissance ni justificatif. Spécification mise à jour.
 - 2026-11-16 : hypnomorphosis.com acheté par Madus chez Vercel (équipe madus-wws-projects, renouvellement le 15 novembre 2027, 12,03 $). Préparation avant lancement, validée par Alexis : domaine relié au projet, www.hypnomorphosis.com redirigé (308) vers hypnomorphosis.com, `noindex` gardé ; l'adresse officielle (`urlSite`) reste le .vercel.app jusqu'au jour J. Domaine ajouté et vérifié dans Resend (région eu-west-1, Irlande) : DKIM, MX et SPF du sous-domaine `send`, CNAME `rsend`, plus un DMARC `p=none` ; lignes DNS posées dans Vercel. Vercel : `EMAIL_FROM` = `HypnoMorphosis <bonjour@hypnomorphosis.com>` et `CONTACT_DESTINATAIRE` = hypnomorphosis.contact@gmail.com dans les trois environnements. Code : réponses aux e-mails automatiques vers l'adresse de contact (`replyTo`). Test d'envoi depuis bonjour@hypnomorphosis.com réussi. Reste avant le lancement : Clerk en production (étape suivante), Stripe (Madus).
+- 2026-11-17 : préparation du lancement avec le skill `agon-gate:livraison` : check-list de mise en production écrite (section ci-dessous, remplace « Jour de la bascule »). Bascule par variables Vercel (`NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SITE_OUVERT`) : par défaut, rien ne change (noindex, adresse Vercel) ; construction en mode lancement vérifiée (index, canonique et sitemap en .com). Script `outils/nettoyage-lancement.cjs` (compte, puis efface avec `--yes`), essayé à blanc : 8 accès offerts sur 3 comptes, aucun e-mail. Clerk : la documentation confirme que l'instance de production correspond à l'environnement Production de Vercel, clés synchronisées par l'intégration ; Alexis choisit de passer Clerk en production avant le lancement. Comptes Google : créés par Agon Gate, Bérénice ajoutée comme propriétaire (conseil, à faire à l'étape Clerk).
 - 2026-11-18 : Stripe branché en test par Madus, sur le compte « HypnoMorphosis » de Bérénice (accès développeur `hypnomorphosis@agon-gate.com`), dans le bac à sable « environnement de test HypnoMorphosis » (pas l'ancien « Mode test »). Clé restreinte « Site HypnoMorphosis » (`rk_test_`, seul droit : écriture sur Checkout Sessions) et destination webhook « Site HypnoMorphosis » vers `https://hypnomorphosis.com/api/stripe/webhook` (3 événements `checkout.session.*`) ; `STRIPE_SECRET_KEY` et `STRIPE_WEBHOOK_SECRET` posées dans les trois environnements Vercel, site redéployé : les fiches affichent « Acheter cette expérience ». Premier essai refusé par Stripe : Managed Payments (Stripe vendeur officiel) est activé par défaut sur le compte et exige un code fiscal par produit ; désactivé pour les sessions du site (`managed_payments: { enabled: false }` dans `lib/paiement.ts`), la société reste le vendeur. Testé en local avec le compte `hypnomorphosis+clerk_test@agon-gate.com` (créé pour l'occasion, instance Clerk de développement) et la carte de test, paiements saisis par Madus : achat de Le Nœud à 49 € (ligne `achat` d'un an, renonciation gardée, webhook du site déployé appelé, page de retour correcte, e-mails reçus), puis accès clos à la main et prolongation à 5,99 € (ligne `renouvellement` jusqu'au 2027-11-18). Les deux lignes de test restent dans la base. Non testés : code promo, paiement différé, paiement refusé, achat depuis le site déployé. Constaté au passage : compte réel suspendu (identité de Bérénice à vérifier, voir Questions ouvertes) ; l'ancien cache `.next` faisait échouer `pnpm dev` après la mise à jour (polices Google), supprimé.
+- 2026-11-28 : vidéo de présentation de Bérénice reçue (`docs/Vidéo/2026-11-17-114237418.mp4`, non versionnée) : 9 s, verticale 1080 × 1920, HEVC à 8,6 Mb/s (9,8 Mo), index en fin de fichier ; elle se présente en tutoyant, avec sous-titres incrustés (« et si t'avais en toi… bienvenue dans hypnomorphosis… grâce aux audios et aux carnets, tu ouvres le champ de tes possibles »). Convertie avec ffmpeg (accord d'Alexis) en H.264 720 × 1280, 2,3 Mo, démarrage rapide (`public/videos/presentation.mp4`), image d'attente au moment de « bienvenue dans hypnomorphosis » (`presentation.jpg`). Accueil : cadre vertical sur les cercles de la boussole (validé par Alexis), sous le texte sur téléphone, bouton du son en haut pour ne pas cacher les sous-titres ; vidéo d'exemple supprimée. Vérifié avec Playwright à 1366, 390 et 320 px : lecture automatique muette, sans débordement.
 
 ## État par module
 
@@ -91,23 +93,67 @@
 | Comptes clients | Inscription, connexion, Mon espace et Mon compte faits avec Clerk. Expérience découverte ouverte dans l'espace (carnet et audios, store privé). Reste : achats en base, réglages de production de Clerk |
 | Outils Claude Code | Testés et fusionnés dans `main` : MCP et skills OK, plugins `frontend-design` et `agon-gate` installés sur le poste d'Alexis (à installer une fois par poste) |
 
-## Jour de la bascule en production
+## Check-list de mise en production
 
-Réglages faits sur l'instance Clerk de développement, à reproduire à l'identique sur l'instance de production :
+Tirée du skill `agon-gate:livraison` (mise en production de Set et Brique), adaptée le 2026-11-17. Qui : A = Alexis, C = Claude, M = Madus, B = Bérénice.
 
-- Nom de l'application : « HypnoMorphosis » (apparaît dans les e-mails de code).
-- Inscription : prénom et nom obligatoires, adresse e-mail vérifiée par code, **sans mot de passe**.
-- Connexion : code par e-mail et Google (identifiants Google propres à HypnoMorphosis en production, ceux de Clerk ne valent qu'en développement).
-- Mot de passe (choix d'Alexis, 2026-10-29), dans Configure → User & authentication → Password : « Sign-up with password » **désactivé** (inscription sans mot de passe) ; « Add password to account » **activé** (la cliente peut en créer un dans Mon compte) ; longueur minimale de 8 caractères (15 par défaut, jugé dissuasif) ; « Reject compromised passwords » activé. Comportement vérifié : à la connexion, Clerk propose d'abord le code par e-mail, le mot de passe est dans « Utiliser une autre méthode » ; sur un nouvel appareil, « Device Trust » (activé par défaut) demande en plus un code par e-mail.
-- Référencement : dans `lib/site.ts`, `urlSite` passe à `https://hypnomorphosis.com` ; dans `app/layout.tsx`, retirer `robots: { index: false, follow: false }` ; sur les fiches, `disponibilite` passe de `PreOrder` à `InStock` à l'ouverture des achats ; déclarer le site et son sitemap dans Google Search Console et Bing Webmaster Tools (Bing alimente la recherche de ChatGPT) ; rediriger hypnomorphosis.vercel.app vers le domaine (le domaine est déjà relié au projet, www redirigé).
-- E-mails : fait le 2026-11-16 (domaine vérifié dans Resend, `EMAIL_FROM` et `CONTACT_DESTINATAIRE` posés).
-- Vidéo de l'accueil : remplacer la vidéo d'exemple par celle de Bérénice et supprimer `public/videos/exemple-paysage.mp4` ; si elle n'est pas prête, retirer le cadre et remettre le logo seul.
-- Accès offerts à la main (table `acces`, comptes d'Alexis et de test) : liés aux comptes de l'instance Clerk de développement, à supprimer de la base au passage à l'instance de production. Décider alors si la production garde cette base Neon ou en reçoit une neuve.
-- Stripe : vérification d'identité de Bérénice faite (compte réel suspendu sinon) ; clés live créées dans le compte réel comme en test (clé restreinte avec le seul droit d'écriture sur Checkout Sessions, destination webhook avec les 3 événements `checkout.session.*`) ; les clés de test restent en Preview et Development. Clés live (clé restreinte et secret du webhook live) en Production seulement, en variables Sensitive ; point de terminaison live vers `https://hypnomorphosis.com/api/stripe/webhook` ; redéployer (les fiches lisent les clés à la construction).
-- Pages légales : `registre` et `email` de `societe` renseignés le 2026-11-15 ; vérifier qu'aucun « à compléter » n'est revenu.
-- E-mails : webhook Clerk de l'instance de production vers `https://hypnomorphosis.com/api/clerk/webhook` (`user.created`) et son `CLERK_WEBHOOK_SIGNING_SECRET` en Production ; ne jamais poser `EMAIL_TEST_RECIPIENT` en Production.
-- Supprimer les utilisateurs de test `alexis+clerk_test@example.com`, `berenice+clerk_test@example.com` et `hypnomorphosis+clerk_test@agon-gate.com` (créé le 2026-11-18 pour les paiements de test ; instance de développement seulement), ainsi que les deux lignes de paiement de test de ce dernier dans la table `acces` (achat de 49 € et renouvellement de 5,99 € du 2026-11-18).
-- Tests à faire avant d'ouvrir les achats : achat et prolongation depuis le site déployé (testés seulement en local le 2026-11-18) ; code promo, paiement refusé et paiement différé (jamais testés) ; après la pose des clés live, un vrai achat de contrôle, remboursé ensuite ; contrôle sur de vrais téléphones et tablettes (jamais fait).
+### Avant le jour J
+
+- [x] Domaine hypnomorphosis.com (M, 2026-11-16) : acheté chez Vercel, équipe madus-wws-projects, **au nom d'Agon Gate** (refacturé 30 € HT par an, contrat) ; relié au projet, www en redirection 308 vers l'apex.
+- [x] Resend (C, 2026-11-16) : domaine vérifié (eu-west-1), DMARC `p=none`, `EMAIL_FROM` = `HypnoMorphosis <bonjour@hypnomorphosis.com>`, réponses vers hypnomorphosis.contact@gmail.com, `CONTACT_DESTINATAIRE` posé.
+- [x] Bascule par variables (C, 2026-11-17) : `NEXT_PUBLIC_SITE_URL` et `NEXT_PUBLIC_SITE_OUVERT` (`lib/site.ts`), plus de code à changer le jour J. Vérifié par une construction en mode lancement (index, canonique et sitemap en .com).
+- [x] Script de nettoyage (C, 2026-11-17) : `outils/nettoyage-lancement.cjs AAAA-MM-JJ [--yes]`.
+- [ ] Clerk en production (A et C) : procédure ci-dessous. Fait **avant** le lancement (choix d'Alexis, 2026-11-17), pour laisser le temps aux DNS et tester la connexion.
+- [ ] Comptes Google (A, puis B) : projet Google Cloud « HypnoMorphosis » (connexion Google) et propriété Search Console, créés par Agon Gate, Bérénice ajoutée comme propriétaire (elle accepte deux invitations, rien d'autre).
+- [x] Stripe en test (M, 2026-11-18) : compte « HypnoMorphosis » de Bérénice, bac à sable, clé restreinte `rk_test_` et webhook vers hypnomorphosis.com, posés dans les trois environnements ; achat et prolongation vérifiés en local ; Managed Payments désactivé par le site.
+- [ ] **Vérification d'identité de Bérénice chez Stripe (B) : bloque le lancement** (compte réel suspendu tant qu'elle n'est pas faite ; Paramètres → Entreprise → État du compte).
+- [ ] Clés Stripe live (M) : créées dans le compte réel comme en test (clé restreinte, seul droit : écriture sur Checkout Sessions ; destination webhook avec les 3 événements `checkout.session.*`). Vérifier avec Bérénice le nom public et le libellé sur le relevé bancaire. Pas de facture automatique (Bérénice les fait sur demande). Managed Payments : à trancher par Bérénice et Cédric (questions ouvertes).
+- [ ] Tests de paiement avant d'ouvrir les achats (M, C) : achat et prolongation depuis le site déployé (testés seulement en local) ; code promo, paiement refusé, paiement différé ; contrôle sur de vrais téléphones et tablettes.
+- [ ] Relecture par Bérénice (B) : textes du site et pages légales validés (2026-11-15) ; e-mails v2 transférés le 2026-11-15, validation attendue.
+- [x] Vidéo de l'accueil (B, C, 2026-11-28) : vidéo de Bérénice en place, vidéo d'exemple supprimée.
+- [ ] Vérification qualité (C) : parcours mobile et PC, icônes et aperçus de partage, liens, revue `web-design-guidelines`.
+- [ ] Facturation Vercel (M) : plafond de dépenses et suivi du transfert Blob.
+
+### Clerk en production (application gérée par l'intégration Vercel)
+
+L'instance de production correspond à l'environnement Production de Vercel ; l'intégration y synchronise elle-même `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` et `CLERK_SECRET_KEY` (ne pas les toucher avec `vercel env`). Preview et Development restent sur l'instance de développement. Dès le déploiement suivant, le site en ligne passe sur la production : les comptes de développement (dont les comptes de test et leurs accès) n'y existent pas, les codes `424242` ne marchent plus, et la connexion ne fonctionne que sur hypnomorphosis.com (plus sur le .vercel.app).
+
+1. Créer l'instance de production avec le domaine hypnomorphosis.com : par Vercel (Integrations → Clerk → le produit → Settings → Change Configuration) ; si Clerk propose de cloner les réglages du développement, accepter (SSO, intégrations et chemins ne sont jamais copiés).
+2. Ajouter les CNAME demandés par Clerk (`clerk`, `accounts`, `clkmail`, `clk._domainkey`, `clk2._domainkey`) dans le DNS Vercel (C) ; validation jusqu'à quelques heures.
+3. Vérifier les réglages, à reproduire à l'identique :
+   - Nom de l'application : « HypnoMorphosis » (apparaît dans les e-mails de code).
+   - Inscription : prénom et nom obligatoires, adresse e-mail vérifiée par code, **sans mot de passe**.
+   - Connexion : code par e-mail et Google.
+   - Mot de passe (choix d'Alexis, 2026-10-29), Configure → User & authentication → Password : « Sign-up with password » désactivé ; « Add password to account » activé ; longueur minimale 8 ; « Reject compromised passwords » activé ; « Device Trust » activé (par défaut).
+   - Textes français et habillage : dans le code (`ClerkProvider`), rien à refaire.
+4. Connexion Google : identifiants OAuth du projet Google Cloud d'Agon Gate (écran de consentement publié, avec l'accueil, les mentions légales et la confidentialité ; redirection `https://clerk.hypnomorphosis.com/v1/oauth_callback`), puis « Enable connection » dans Clerk.
+5. Webhook de production : point de terminaison `https://hypnomorphosis.com/api/clerk/webhook`, événement `user.created` ; son secret dans Vercel en **Production seulement** (`CLERK_WEBHOOK_SIGNING_SECRET`, remplace celui du développement ; Preview et Development gardent le leur).
+6. « Deploy certificates » dans Clerk, puis redéployer.
+7. Recréer les comptes (Alexis, Bérénice avec son adresse réelle) et leur rouvrir Le Nœud et Après nous avec `outils/acces-experience.cjs`, lancé avec les clés de production (à adapter le moment venu).
+8. Tester : inscription, code par e-mail, connexion Google, e-mail de bienvenue reçu, Mon espace, lecture d'un audio et du carnet.
+
+### Jour J, dans l'ordre
+
+1. [ ] Sauvegarde de la base : branche Neon `sauvegarde-avant-prod-AAAA-MM-JJ`, sans expiration.
+2. [ ] Nettoyage : `node outils/nettoyage-lancement.cjs <date du passage de Clerk en production>` (compte), puis `--yes`. Garder les accès des comptes de production recréés.
+3. [ ] Variables Vercel en **Production seulement** : `NEXT_PUBLIC_SITE_URL=https://hypnomorphosis.com`, `NEXT_PUBLIC_SITE_OUVERT=oui`, clés Stripe live et `STRIPE_WEBHOOK_SECRET` (Sensitive) à la place des clés de test (qui restent en Preview et Development). Vérifier que `CRON_SECRET` est en place et qu'`EMAIL_TEST_RECIPIENT` n'y est pas.
+4. [ ] Webhook Stripe live vers `https://hypnomorphosis.com/api/stripe/webhook` : `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`.
+5. [ ] Redéployer sans cache (les fiches lisent les clés Stripe à la construction ; elles passent alors en « InStock » d'elles-mêmes).
+6. [ ] Rediriger hypnomorphosis.vercel.app vers hypnomorphosis.com (réglage du domaine dans Vercel).
+
+### Après la bascule
+
+- [ ] Inscription et connexion (e-mail et Google) sur hypnomorphosis.com.
+- [ ] Un vrai achat à 49 € depuis un compte client, puis remboursement depuis Stripe ; e-mail de confirmation reçu, avec la renonciation.
+- [ ] Parcours complet avec Playwright, mobile et PC ; icône, titre et aperçu de partage des pages principales.
+- [ ] Aucun « à compléter » ni texte de test ; liens des réseaux et adresse de contact corrects.
+- [ ] Google Search Console et Bing Webmaster Tools : sitemap `https://hypnomorphosis.com/sitemap.xml`.
+
+### Après la mise en ligne
+
+- [ ] Rôle d'Agon Gate chez Stripe ramené à Développeur (M).
+- [ ] Changer toute clé apparue dans une capture ou un message ; supprimer les utilisateurs de test de l'instance de développement (`alexis+clerk_test@example.com`, `berenice+clerk_test@example.com`, `hypnomorphosis+clerk_test@agon-gate.com`, créé par Madus le 2026-11-18 pour les paiements de test ; ses deux paiements de test du 2026-11-18, 49 € et 5,99 €, partent avec le nettoyage du jour J).
+- [ ] Passation à Bérénice : ce qu'elle peut faire seule (Search Console, Stripe, e-mails reçus), qui contacter, ce que comprend l'abonnement.
 
 ## Questions ouvertes
 

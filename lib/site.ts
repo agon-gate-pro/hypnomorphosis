@@ -3,8 +3,12 @@ import type { NomIcone } from "@/components/Icones";
 
 // Liens et réglages partagés par plusieurs pages du site
 
-// adresse de référence (liens canoniques, sitemap, données structurées) : passer à https://hypnomorphosis.com le jour du lancement
-export const urlSite = "https://hypnomorphosis.vercel.app";
+// Bascule du lancement sans toucher au code : deux variables Vercel, en Production seulement, puis redéploiement.
+// - NEXT_PUBLIC_SITE_URL : adresse de référence (liens canoniques, sitemap, données structurées, retours de paiement
+//   par défaut), https://hypnomorphosis.com au lancement ; d'ici là, l'adresse Vercel.
+// - NEXT_PUBLIC_SITE_OUVERT=oui : le site s'ouvre aux moteurs de recherche ; sans elle, rien n'est indexé.
+export const urlSite = process.env.NEXT_PUBLIC_SITE_URL || "https://hypnomorphosis.vercel.app";
+export const siteOuvert = process.env.NEXT_PUBLIC_SITE_OUVERT === "oui";
 
 export const descriptionSite =
   "Expériences d’hypnose à vivre chez soi : carnets, audios guidés et exercices pour ouvrir le champ de vos possibles. Commencez par l’expérience découverte gratuite.";
@@ -36,7 +40,13 @@ export const lienFigaro = "https://adresses-incontournables.madame.lefigaro.fr/p
 // null : le cadre affiche le logo et « Vidéo de présentation à venir ». Vidéo courte et légère (quelques Mo), avec si possible une
 // image fixe (`affiche`) montrée pendant le chargement. `exemple` affiche l'étiquette « Vidéo d'exemple ».
 // En attendant la sienne : une vidéo libre de droits (CC0, exemple de MDN) pour montrer le rendu à Bérénice.
-export const videoAccueil: { src: string; affiche?: string; exemple?: boolean } | null = { src: "/videos/exemple-paysage.mp4", exemple: true };
+export const videoAccueil: { src: string; affiche?: string; exemple?: boolean; verticale?: boolean } | null = {
+  // vidéo de Bérénice reçue le 2026-11-28 (9 s, format téléphone, sous-titres incrustés) : convertie en H.264 720 × 1280
+  // depuis docs/Vidéo/ (HEVC, 9,8 Mo, non lu par Firefox ni partout par Chrome) ; image d'attente prise à 4,85 s
+  src: "/videos/presentation.mp4",
+  affiche: "/videos/presentation.jpg",
+  verticale: true,
+};
 
 // Société qui porte l'activité, reprise par les pages légales. null : information à recevoir de Bérénice ou de Cédric,
 // affichée « à compléter » sur le site tant qu'elle manque.

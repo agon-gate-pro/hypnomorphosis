@@ -3,7 +3,7 @@ import { Cormorant_Garamond, Jost, Marcellus } from "next/font/google";
 import { ClerkProvider } from "@clerk/nextjs";
 import { frFR } from "@clerk/localizations";
 import { SpriteIcones } from "@/components/Icones";
-import { descriptionSite as description, urlSite } from "@/lib/site";
+import { descriptionSite as description, siteOuvert, urlSite } from "@/lib/site";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -26,8 +26,8 @@ export const metadata: Metadata = {
     locale: "fr_FR",
     type: "website",
   },
-  // site pas encore lancé : rien ne doit être indexé
-  robots: { index: false, follow: false },
+  // tant que le site n'est pas lancé (NEXT_PUBLIC_SITE_OUVERT, lib/site.ts), rien ne doit être indexé
+  robots: siteOuvert ? { index: true, follow: true } : { index: false, follow: false },
 };
 
 export const viewport: Viewport = { themeColor: "#fbf9f4" };

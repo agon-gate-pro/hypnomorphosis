@@ -1,0 +1,39 @@
+Brouillon d'Alexis à Bérénice, préparé le 2026-11-17 avec Claude : facture du nom de domaine hypnomorphosis.com (première année). PAS ENCORE ENVOYÉ.
+
+Base : contrat du 31/10/2026, article 4 : « Nom de domaine : réservé par le Prestataire au nom du Client et facturé une fois par an, au forfait de trente euros hors taxes (30 € HT), ou à son coût d'achat si celui-ci dépasse ce montant. » Accord de Bérénice pour l'achat le 2026-11-15 (Echange Mail 13). Domaine acheté par Madus chez Vercel le 2026-11-16 (équipe madus-wws-projects), expiration le 15/11/2027.
+
+À régler avant l'envoi :
+1. Titulaire : le domaine a été acheté au nom d'Agon Gate, alors que le contrat le prévoit au nom du Client (et qu'il lui reste acquis en fin de contrat). Changer le titulaire chez Vercel, ou prévoir comment il lui sera transféré. Une fois fait, on peut ajouter « réservé au nom du client » à la désignation et au message.
+2. TVA : le numéro ES B75995084 n'était pas valide sur VIES au 31/10. Le revérifier le jour de la facture ; faire confirmer la mention d'autoliquidation par le comptable d'Agon Gate.
+3. Prix : vérifier sur la facture Vercel de Madus que l'achat coûte moins de 30 € (sinon facturer le prix d'achat), et régler entre Alexis et Madus qui avance ce coût.
+
+----------------------------------------------------------------------
+
+LIGNE DE FACTURE
+
+Client : Patrimonio Hervet Inmeuble SL, Paseo Albert 13, 43850 Cambrils, Espagne. CIF B75995084.
+
+Désignation : Nom de domaine hypnomorphosis.com, première année (du 16/11/2026 au 15/11/2027) (contrat du 31/10/2026)
+Montant : 30,00 €
+
+Mentions :
+- TVA non applicable, article 293 B du CGI.
+- Prestation de services à une entreprise établie en Espagne : autoliquidation par le client (article 196 de la directive 2006/112/CE).
+- Paiement par virement à 15 jours.
+
+----------------------------------------------------------------------
+
+MESSAGE
+
+Objet : HypnoMorphosis : facture du nom de domaine
+
+Bonjour Béré,
+
+Comme convenu, hypnomorphosis.com est acheté depuis le 16 novembre. Il est déjà relié au site et se renouvelle tout seul chaque année : tu n'as rien à faire.
+
+Je te joins la facture de la première année, au nom de la société : 30 €, comme prévu au contrat. Ensuite, une facture par an au moment du renouvellement.
+
+Le site passera sur cette adresse le jour du lancement.
+
+Belle journée,
+Alexis

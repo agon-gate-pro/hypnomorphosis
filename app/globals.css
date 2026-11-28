@@ -134,6 +134,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--dore); outline-
 .video-son { position: absolute; right: 10px; bottom: 10px; min-height: 44px; padding: 0 14px; border: 1px solid rgba(201, 164, 106, .6); border-radius: 99px; cursor: pointer;
   background: rgba(47, 52, 37, .78); color: #f6f1e4; font: 400 11px var(--texte); letter-spacing: .12em; text-transform: uppercase; }
 .video-son:hover { background: var(--olive-nuit); }
+/* vidéo verticale (format téléphone) : cadre étroit et haut, centré sur les cercles */
+.video-verticale .video-cadre { width: 52%; aspect-ratio: 9 / 16; border-radius: 18px; }
+/* bouton du son en haut : les sous-titres incrustés de Bérénice occupent le bas de l'image */
+.video-verticale .video-son { top: 10px; bottom: auto; left: 50%; right: auto; transform: translateX(-50%); white-space: nowrap; }
 /* mouvement : les cercles de la boussole tournent en sens contraires ; leurs points dorés rendent la rotation visible */
 .logo-hero .boussole { animation: tourne 40s linear infinite; color: rgba(201, 164, 106, .45); }
 .logo-hero .boussole.petite { animation-duration: 28s; animation-direction: reverse; }
@@ -146,6 +150,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--dore); outline-
   .ouverture h1 { font-size: 46px; }
   .logo-hero { max-width: 340px; grid-row: 1; }
   .video-attente { font-size: 15px; padding: 12px; }
+  /* vidéo verticale : sous le texte, pour que le titre et le bouton restent en haut de l'écran */
+  .logo-hero.video-verticale { grid-row: auto; max-width: 380px; }
+  .video-verticale .video-cadre { width: 58%; }
 }
 
 /* ---------- Expérience découverte ---------- */

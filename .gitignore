@@ -51,3 +51,6 @@ docs/Le noeud/
 docs/Photos/Cabinet *.jpg
 docs/Photos/Photo Bérénice 02.jpg
 docs/Après nous/
+
+# vidéo brute de Bérénice (HEVC, 9,8 Mo) ; la version convertie est dans public/videos/
+docs/Vidéo/

@@ -39,7 +39,8 @@ export default function Accueil() {
 
       <main>
         {/* Brief : en haut le logo, puis « Ouvrir le champ de vos possibles » (vouvoiement sur le site), puis le texte d'introduction.
-            Fond olive foncé à la demande de Bérénice (accueil « trop blanc ») ; sa vidéo de présentation à la place du logo, dans un cadre paysage. */}
+            Fond olive foncé à la demande de Bérénice (accueil « trop blanc ») ; sa vidéo de présentation à la place du logo, dans un cadre
+            vertical (format téléphone) sur les cercles de la boussole ; sur téléphone, sous le texte pour garder le bouton visible. */}
         <section className="ouverture grain">
           <div className="wrap">
             <div>
@@ -53,7 +54,7 @@ export default function Accueil() {
                 <Link className="btn btn-plein" href="/inscription">Je découvre HypnoMorphosis gratuitement</Link>
               </div>
             </div>
-            <div className="logo-hero">
+            <div className={videoAccueil?.verticale ? "logo-hero video-verticale" : "logo-hero"}>
               <div className="boussole" aria-hidden="true"><span className="point haut" /><span className="point bas" /></div>
               <div className="boussole petite" aria-hidden="true"><span className="point haut" /></div>
               <div className="video-cadre">
