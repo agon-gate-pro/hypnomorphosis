@@ -1,0 +1,43 @@
+Mail d'Alexis à Bérénice du 2026-11-28, en réponse à son envoi de la vidéo et de la troisième expérience. Texte préparé avec Claude et envoyé par Alexis (version envoyée non recopiée : c'est le brouillon validé).
+
+Objet : HypnoMorphosis : ta vidéo, Le Retour de Boomrang et le nom de domaine
+
+Bonjour Béré,
+
+Merci pour l'envoi de ta vidéo et de ta troisième expérience ! Voici où on en est.
+
+Ta vidéo est en ligne
+Elle est sur la page d'accueil, dans un cadre vertical au format téléphone, à côté de « Ouvrir le champ de vos possibles ». Elle démarre seule sans le son, tourne en boucle, et un bouton permet d'activer le son. Tes sous-titres restent bien lisibles. Je l'ai allégée pour qu'elle se charge vite et se lise sur tous les ordinateurs et téléphones.
+
+Le Retour de Boomrang est en ligne
+- Sa fiche reprend ton descriptif mot pour mot : 21 jours, un carnet de 63 pages, 49 €, avec la prolongation à 5,99 € comme les autres.
+- Le carnet et les 5 audios sont dans l'espace client. Tu peux tout tester avec ton compte de test, comme pour Le Nœud et Après nous.
+- Elle apparaît sur la page d'accueil à côté des deux autres.
+
+J'ai trois petites questions sur elle :
+1. Le titre : ton carnet dit « Boomrang », et tes audios « Boomerang ». J'ai gardé l'orthographe du carnet, « Le Retour de Boomrang ». Veux-tu l'écrire « Boomerang » ?
+2. La phrase sous le titre : les autres expériences en ont une (« 21 jours pour dénouer, comprendre et se reconnecter à soi »). Pour celle-ci, j'ai proposé « 21 jours pour revisiter son histoire et ouvrir de nouveaux chemins. » Elle te convient ?
+3. La couverture : j'ai utilisé la photo de la première page de ton carnet, la femme qui plante un arbre dans son jardin. Si tu en préfères une autre, envoie-la-moi.
+
+Le nom de domaine
+Le site répond maintenant sur https://hypnomorphosis.com. Il reste invisible sur Google jusqu'au lancement.
+- Les e-mails automatiques partent désormais de bonjour@hypnomorphosis.com.
+- Si un client répond à l'un de ces e-mails, sa réponse arrive sur hypnomorphosis.contact@gmail.com.
+- Les messages du formulaire de contact arrivent aussi sur cette adresse.
+
+Les achats
+Guillaume a relié ton compte Stripe au site en mode test : l'achat et la prolongation fonctionnent, avec de faux paiements. Il reste une chose importante, et toi seule peux la faire : Stripe te demande de vérifier ton identité. Tant que ce n'est pas fait, ton compte ne peut pas recevoir de vrais paiements, et c'est ce qui bloque le lancement. Ça se passe dans ton tableau de bord Stripe : Paramètres → Entreprise → État du compte. Il faut compter quelques minutes, avec une pièce d'identité.
+
+Les autres changements
+- Comme tu me l'as confirmé, les conditions de vente, l'avertissement et la page confidentialité précisent que les expériences sont réservées aux adultes. La case à cocher avant l'achat commence maintenant par « J'ai 18 ans ou plus ».
+- Sur les fiches, la case à cocher n'apparaît plus qu'une fois, en bas de la page, juste avant le paiement.
+
+De ton côté
+- La vérification d'identité sur Stripe : c'est la priorité.
+- Tes réponses aux trois questions sur Le Retour de Boomrang.
+- Ton avis sur les 5 e-mails que je t'ai transférés, si tu as pu les regarder.
+
+On approche vraiment du lancement !
+
+À bientôt,
+Alexis
