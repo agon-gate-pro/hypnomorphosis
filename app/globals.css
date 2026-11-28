@@ -193,7 +193,9 @@ ul.acces b { font-weight: 500; color: var(--encre); }
 .formats a:hover { text-decoration-color: currentColor; }
 .formats .icone { width: 22px; height: 22px; }
 /* deux carnets au lancement : centrés, à la largeur qu'ils avaient sur trois colonnes */
-.carnets { display: grid; grid-template-columns: repeat(2, minmax(0, 360px)); justify-content: center; gap: 28px; margin-top: 40px; }
+/* trois expériences côte à côte sur grand écran, deux sur tablette, une sur téléphone */
+.carnets { display: grid; grid-template-columns: repeat(3, minmax(0, 340px)); justify-content: center; gap: 28px; margin-top: 40px; }
+@media (max-width: 1020px) { .carnets { grid-template-columns: repeat(2, minmax(0, 340px)); } }
 @media (max-width: 620px) { .carnets { grid-template-columns: minmax(0, 420px); } }
 /* la couverture de Bérénice en fond, voilée en bas pour lire le titre */
 .carnet .couv { position: relative; aspect-ratio: 3 / 4; border-radius: 3px 10px 10px 3px; overflow: hidden; padding: 28px 26px; display: flex; flex-direction: column; justify-content: flex-end;

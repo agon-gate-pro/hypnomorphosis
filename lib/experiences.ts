@@ -109,6 +109,37 @@ export const experiences: Experience[] = [
       pages: 60, // compté sur le carnet reçu le 2026-11-13
     },
   },
+  {
+    // titre écrit comme sur le carnet de Bérénice (« Boomrang ») ; orthographe signalée à Bérénice (2026-11-28)
+    slug: "le-retour-de-boomrang",
+    titre: "Le Retour de Boomrang",
+    duree: "21 jours",
+    jours: 21,
+    // phrase proposée par Agon Gate, à valider par Bérénice
+    resume: "21 jours pour revisiter son histoire et ouvrir de nouveaux chemins.",
+    // photo de la première page du carnet, recadrée au format des autres couvertures
+    couverture: "/images/couverture-retour-de-boomrang.jpg",
+    prix: "49 €",
+    prixCentimes: 4900,
+    // reçus de Bérénice le 2026-11-28
+    contenus: {
+      carnet: "carnet-le-retour-de-boomrang.pdf",
+      audios: [1, 2, 3, 4, 5].map((n) => `audio-${n}.mp3`),
+    },
+    fiche: {
+      reconnaitre: [
+        "Vous avez avancé. Vous avez fait face. Vous avez géré. Le travail, les enfants, les responsabilités… La vie ne vous a pas toujours laissé le temps de vous arrêter. Alors certaines choses sont passées au second plan. Jusqu’au jour où elles refont surface, parfois là où vous ne les attendiez plus.",
+      ],
+      explorer: [
+        "Cette expérience vous invite à faire le point sur ce qui, dans votre histoire, continue d’occuper une place aujourd’hui. À travers l’hypnose et des exercices concrets, vous allez identifier ce qui mérite d’être revisité, comprendre ce qui se joue et commencer à poser de nouvelles bases.",
+      ],
+      retrouverTitre: "Ce que vous pouvez retrouver",
+      retrouver: [
+        "Une autre façon de regarder votre histoire, de comprendre votre présent et d’envisager la suite. Parfois, il suffit de changer de regard pour découvrir que notre histoire ne nous enferme pas dans ce que nous avons vécu. Et que certains chemins que l’on croyait fermés peuvent encore s’ouvrir.",
+      ],
+      pages: 63, // compté sur le carnet reçu le 2026-11-28
+    },
+  },
 ];
 
 // Prolongation d'un an d'une expérience achetée (CGV, article sur la durée d'accès)

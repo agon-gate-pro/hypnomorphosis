@@ -109,21 +109,17 @@ export default function Accueil() {
               <span><Icone nom="carnet" />Carnet à imprimer</span>
               <Link href="/aide/tablette"><Icone nom="ecran" />Carnet à remplir sur tablette</Link>
             </div>
+            {/* toutes les expériences payantes de lib/experiences.ts : une nouvelle expérience apparaît ici d'elle-même */}
             <div className="carnets">
-              <Link className="carnet revele" href="/experiences/le-noeud">
-                <div className="couv">
-                  <Image src="/images/couverture-noeud.jpg" alt="" fill sizes="(max-width: 620px) 92vw, 360px" />
-                  <h3>Le Nœud</h3>
-                </div>
-                <div className="infos"><p>21 jours pour dénouer, comprendre et se reconnecter à soi.</p><div className="ligne"><span className="prix">49&nbsp;€</span><span className="lien">Découvrir</span></div></div>
-              </Link>
-              <Link className="carnet revele" href="/experiences/apres-nous" style={delai(1)}>
-                <div className="couv">
-                  <Image src="/images/couverture-apres-nous.jpg" alt="" fill sizes="(max-width: 620px) 92vw, 360px" />
-                  <h3>Après nous</h3>
-                </div>
-                <div className="infos"><p>21 jours pour revenir à soi après une séparation.</p><div className="ligne"><span className="prix">49&nbsp;€</span><span className="lien">Découvrir</span></div></div>
-              </Link>
+              {experiencesADecouvrir().map((e, i) => (
+                <Link key={e.slug} className="carnet revele" href={`/experiences/${e.slug}`} style={delai(i)}>
+                  <div className="couv">
+                    <Image src={e.couverture} alt="" fill sizes="(max-width: 620px) 92vw, 340px" />
+                    <h3>{e.titre}</h3>
+                  </div>
+                  <div className="infos"><p>{e.resume}</p><div className="ligne"><span className="prix">{e.prix?.replace(" ", "\u00a0")}</span><span className="lien">Découvrir</span></div></div>
+                </Link>
+              ))}
             </div>
           </div>
         </section>
