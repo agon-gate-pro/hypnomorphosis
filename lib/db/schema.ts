@@ -16,12 +16,16 @@ export const acces = pgTable(
     clerkUserId: text().notNull(),
     experience: text().notNull(), // slug de lib/experiences.ts
     origine: origineAcces().notNull(),
-    debut: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    debut: timestamp({ withTimezone: true }).notNull().defaultNow(), // dans le futur : achat sans renonciation, pas encore ouvert
     fin: timestamp({ withTimezone: true }), // vide : sans limite (accès offert) ; un an après l'achat sinon
     stripeSessionId: text().unique(), // achats seulement, pour ne jamais enregistrer deux fois le même paiement
     montantCentimes: integer(),
-    // achats : moment où la cliente a coché la renonciation au droit de rétractation (contenu ouvert dès le paiement)
+    // achats : moment où la cliente a coché la renonciation au droit de rétractation (contenu ouvert dès le paiement) ;
+    // vide pour un achat : case non cochée, `debut` à la fin du délai de 14 jours
     renonciationLe: timestamp({ withTimezone: true }),
+    // paiement remboursé en entier (rétractation, geste commercial ou litige perdu), noté par le webhook Stripe : la ligne
+    // n'ouvre plus rien, elle reste pour l'historique
+    rembourseLe: timestamp({ withTimezone: true }),
     creeLe: timestamp({ withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [index("acces_compte_experience_idx").on(t.clerkUserId, t.experience)],
@@ -34,7 +38,7 @@ export const emails = pgTable(
   {
     id: uuid().primaryKey().defaultRandom(),
     clerkUserId: text(),
-    type: text().notNull(), // bienvenue, confirmation_achat, confirmation_prolongation, soutien, rappel_fin (lib/email/modeles.ts)
+    type: text().notNull(), // bienvenue, confirmation_achat, confirmation_prolongation, ouverture, soutien, rappel_fin (lib/email/modeles.ts)
     reference: text(), // compte pour la bienvenue, ligne d'accès pour les e-mails d'un achat
     destinataire: text().notNull(),
     sujet: text().notNull(),

@@ -314,10 +314,16 @@ ul.acces b { font-weight: 500; color: var(--encre); }
 .fiche-fin { padding: 80px 0; text-align: center; }
 .fiche-fin .sous-titre { margin-top: 8px; }
 .fiche-fin .fiche-achat { justify-content: center; }
-/* renonciation au droit de rétractation, à cocher avant le paiement */
+/* cases à cocher avant le paiement : CGV (obligatoire) et renonciation au droit de rétractation (facultative) */
 .fiche-achat .renonciation { flex-basis: 100%; display: flex; gap: 12px; align-items: flex-start; max-width: 560px; font-size: 14.5px; color: var(--gris); cursor: pointer; text-align: left; }
 .fiche-achat .renonciation a { color: var(--olive); text-decoration: underline; text-underline-offset: 3px; }
 .fiche-achat .renonciation input { flex: none; width: 20px; height: 20px; margin-top: 2px; accent-color: var(--olive); cursor: pointer; }
+.fiche-achat .achat-cases { display: flex; flex-direction: column; gap: 12px; max-width: 560px; }
+.fiche-fin .fiche-achat .achat-cases { margin: 0 auto; }
+.fiche-fin .fiche-achat .achat-cases .renonciation { margin: 0; }
+/* délai de rétractation : affiché tant que la case d'accès immédiat n'est pas cochée */
+.fiche-achat .achat-delai { margin: 0 0 0 32px; padding: 10px 14px; border-left: 2px solid var(--dore); background: rgba(201, 164, 106, .1); font-size: 14px; color: #57584a; text-align: left; }
+.fiche-achat .achat-delai[hidden] { display: none; }
 .fiche-achat .achat-erreur { flex-basis: 100%; color: #8a4b36; font-size: 15px; }
 /* bas de fiche : prix et bouton sur une ligne, la case en dessous, centrée */
 .fiche-fin .fiche-achat .renonciation { margin: 0 auto; }
@@ -357,6 +363,10 @@ ul.acces b { font-weight: 500; color: var(--encre); }
 .legal li + li { margin-top: 6px; }
 .legal a { color: var(--olive); text-decoration: underline; text-underline-offset: 3px; }
 .legal strong { font-weight: 500; color: var(--encre); }
+.legal h3 { font: 500 17px/1.4 var(--texte); color: var(--encre); margin: 22px 0 6px; }
+/* modèle de formulaire de rétractation (CGV, article 7) */
+.legal blockquote { margin: 16px 0 0; padding: 16px 20px; border-left: 2px solid var(--dore); background: var(--pierre); font-size: 15.5px; }
+.legal blockquote p + p { margin-top: 8px; }
 /* information pas encore fournie : visible tant qu'elle manque */
 .a-completer { background: #f6e7c8; color: #6b4e16; padding: 1px 6px; border-radius: 3px; font-size: .92em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .legal ul + p { margin-top: 16px; }

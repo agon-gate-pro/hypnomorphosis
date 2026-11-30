@@ -41,12 +41,13 @@ async function compteClerk(email) {
       }
     }
     const { rows } = await base.query(
-      "select experience, origine, debut, fin, (fin is null or fin > now()) as en_cours from acces where clerk_user_id = $1 order by cree_le",
+      "select experience, origine, debut, fin, rembourse_le, (rembourse_le is null and debut <= now() and (fin is null or fin > now())) as en_cours from acces where clerk_user_id = $1 order by cree_le",
       [compte.id],
     );
     console.log("compte :", compte.id, compte.first_name);
     for (const r of rows) {
-      console.log(` ${r.en_cours ? "ouvert" : "clos  "}  ${r.experience}  (${r.origine}, du ${r.debut.toISOString().slice(0, 10)}, ${r.fin ? `au ${r.fin.toISOString().slice(0, 10)}` : "sans limite"})`);
+      const etat = r.rembourse_le ? "rembou" : r.en_cours ? "ouvert" : r.debut > new Date() ? "attente" : "clos  ";
+      console.log(` ${etat}  ${r.experience}  (${r.origine}, du ${r.debut.toISOString().slice(0, 10)}, ${r.fin ? `au ${r.fin.toISOString().slice(0, 10)}` : "sans limite"}${r.rembourse_le ? `, remboursé le ${r.rembourse_le.toISOString().slice(0, 10)}` : ""})`);
     }
     if (rows.length === 0) console.log(" aucun accès");
   } finally {

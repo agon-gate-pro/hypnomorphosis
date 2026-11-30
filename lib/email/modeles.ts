@@ -1,6 +1,6 @@
 import { prolongation, type Experience } from "@/lib/experiences";
 import { dateLongue } from "@/lib/dates";
-import { reseaux } from "@/lib/site";
+import { reseaux, societe } from "@/lib/site";
 import { lienSite, type ContenuEmail } from "./mise-en-page";
 
 // Textes des e-mails automatiques (spécification, section 8), en vouvoiement comme le site.
@@ -37,29 +37,56 @@ export function emailBienvenue(prenom: string | null | undefined): ContenuEmail 
 }
 
 // À l'enregistrement d'un achat ou d'une prolongation : récapitulatif, durée d'accès et rappel de l'accord sur le droit
-// de rétractation (support durable exigé pour la renonciation, annoncé par les CGV). Pas de mention de facture :
-// Bérénice les envoie au cas par cas, sur demande.
-export function emailConfirmationAchat(a: { prenom: string | null | undefined; experience: Experience; montantCentimes: number | null; fin: Date; renonciationLe: Date | null; prolongation?: boolean }): ContenuEmail {
+// de rétractation (support durable exigé pour la renonciation, annoncé par les CGV). Sans renonciation, l'ouverture est
+// différée à la fin du délai de 14 jours (`ouvertureDifferee`) : l'e-mail en donne la date et dit comment se rétracter.
+// Pas de mention de facture : avec Managed Payments, Link envoie lui-même reçu et facture.
+export function emailConfirmationAchat(a: { prenom: string | null | undefined; experience: Experience; montantCentimes: number | null; debut: Date; fin: Date; renonciationLe: Date | null; ouvertureDifferee: boolean; prolongation?: boolean }): ContenuEmail {
   const { experience: e } = a;
+  const moyen = `${societe.email ? `en écrivant à ${societe.email} ou ` : ""}par le formulaire de contact du site (${lienSite("/contact")})`;
   return {
-    sujet: a.prolongation ? `${nom(e)} : votre accès est prolongé` : `${nom(e)} : votre expérience est ouverte`,
+    sujet: a.ouvertureDifferee
+      ? `${nom(e)} : votre achat est confirmé`
+      : a.prolongation ? `${nom(e)} : votre accès est prolongé` : `${nom(e)} : votre expérience est ouverte`,
     titre: bonjour(a.prenom, "Merci"),
     blocs: [
-      a.prolongation
-        ? { type: "p", texte: `Votre prolongation est confirmée : ${nom(e)} est disponible dans votre espace pour une année supplémentaire.` }
-        : { type: "p", texte: `Votre achat est confirmé : ${nom(e)} vous attend dans votre espace.` },
+      a.ouvertureDifferee
+        ? { type: "p", texte: `Votre ${a.prolongation ? "prolongation" : "achat"} est confirmé${a.prolongation ? "e" : ""}. Comme vous avez choisi de conserver votre droit de rétractation, ${nom(e)} s’ouvrira dans votre espace le ${dateLongue(a.debut)}, à la fin du délai légal de 14 jours. Nous vous préviendrons par e-mail ce jour-là.` }
+        : a.prolongation
+          ? { type: "p", texte: `Votre prolongation est confirmée : ${nom(e)} est disponible dans votre espace pour une année supplémentaire.` }
+          : { type: "p", texte: `Votre achat est confirmé : ${nom(e)} vous attend dans votre espace.` },
       { type: "encadre", lignes: [
         `${capitales(e)} · ${e.duree}`,
         ...(a.montantCentimes !== null ? [`Montant payé : ${euros(a.montantCentimes)} TTC`] : []),
-        `Accès ouvert jusqu’au ${dateLongue(a.fin)}`,
+        a.ouvertureDifferee ? `Accès du ${dateLongue(a.debut)} au ${dateLongue(a.fin)}` : `Accès ouvert jusqu’au ${dateLongue(a.fin)}`,
       ] },
-      ...(a.prolongation ? [] : [
+      ...(a.prolongation || a.ouvertureDifferee ? [] : [
         { type: "p", texte: "Pour commencer, imprimez votre carnet ou téléchargez-le sur tablette." } as const,
         { type: "lien", avant: "Vous préférez écrire sur tablette ? ", libelle: "Tout est expliqué ici", chemin: "/aide/tablette", apres: "." } as const,
       ]),
-      { type: "p", discret: true, texte: `Pour mémoire : avant le paiement${a.renonciationLe ? `, le ${dateLongue(a.renonciationLe)}` : ""}, vous avez accepté nos conditions générales de vente (${lienSite("/cgv")}), demandé l’accès immédiat à votre expérience et reconnu perdre votre droit de rétractation dès cet accès.` },
+      a.renonciationLe
+        ? { type: "p", discret: true, texte: `Pour mémoire : avant le paiement, le ${dateLongue(a.renonciationLe)}, vous avez accepté nos conditions générales de vente (${lienSite("/cgv")}), demandé l’accès immédiat à votre expérience et reconnu perdre votre droit de rétractation dès cet accès.` }
+        : { type: "p", discret: true, texte: `Pour mémoire : avant le paiement, vous avez accepté nos conditions générales de vente (${lienSite("/cgv")}) et choisi de conserver votre droit de rétractation. Jusqu’au ${dateLongue(new Date(a.debut.getTime() - 1))} inclus, vous pouvez changer d’avis et être remboursé(e), sans avoir à vous justifier, ${moyen}.` },
     ],
-    bouton: { libelle: a.prolongation ? "Retrouver mon expérience" : "Commencer mon expérience", chemin: `/espace/experiences/${e.slug}` },
+    bouton: a.ouvertureDifferee
+      ? { libelle: "Mon espace", chemin: "/espace" }
+      : { libelle: a.prolongation ? "Retrouver mon expérience" : "Commencer mon expérience", chemin: `/espace/experiences/${e.slug}` },
+    piedDePage: piedAchat,
+  };
+}
+
+// À la fin du délai de rétractation, pour un achat fait sans renonciation : l'expérience vient de s'ouvrir.
+// Texte d'Agon Gate, à faire valider par Bérénice.
+export function emailOuverture(a: { prenom: string | null | undefined; experience: Experience; fin: Date }): ContenuEmail {
+  const { experience: e } = a;
+  return {
+    sujet: `${nom(e)} : votre expérience est ouverte`,
+    titre: bonjour(a.prenom, "Bonjour"),
+    blocs: [
+      { type: "p", texte: `Votre délai de rétractation est terminé : ${nom(e)} vous attend maintenant dans votre espace, jusqu’au ${dateLongue(a.fin)}.` },
+      { type: "p", texte: "Pour commencer, imprimez votre carnet ou téléchargez-le sur tablette." },
+      { type: "lien", avant: "Vous préférez écrire sur tablette ? ", libelle: "Tout est expliqué ici", chemin: "/aide/tablette", apres: "." },
+    ],
+    bouton: { libelle: "Commencer mon expérience", chemin: `/espace/experiences/${e.slug}` },
     piedDePage: piedAchat,
   };
 }

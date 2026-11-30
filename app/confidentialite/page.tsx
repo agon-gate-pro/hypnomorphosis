@@ -10,10 +10,10 @@ export const metadata: Metadata = metaPage({
 });
 
 // Politique RGPD, alignée sur ce que le site fait réellement (docs/FONCTIONNEMENT.md) : comptes Clerk, achats en base
-// Neon, paiement Stripe, e-mails Resend, fichiers Vercel Blob, aucun outil de mesure d'audience ni cookie publicitaire.
+// Neon, paiement Stripe (Managed Payments, vente par Link), e-mails Resend, fichiers Vercel Blob, aucun outil de mesure d'audience ni cookie publicitaire.
 export default function Confidentialite() {
   return (
-    <PageLegale titre="Confidentialité" miseAJour="13 novembre 2026">
+    <PageLegale titre="Confidentialité" miseAJour="30 novembre 2026">
       <h2>Responsable du traitement</h2>
       <p>
         {societe.raisonSociale} ({societe.sigle}), {societe.adresse}, CIF {societe.cif}. Pour toute question sur vos données :{" "}
@@ -35,8 +35,9 @@ export default function Confidentialite() {
           droit de rétractation. Ils servent à ouvrir vos expériences et à respecter nos obligations comptables.
         </li>
         <li>
-          <strong>Le paiement</strong> : il est traité par Stripe. Vos données bancaires ne sont jamais transmises ni conservées
-          par le site.
+          <strong>Le paiement</strong> : il est géré par Sold Through Link, LLC (« Link »), société du groupe Stripe. Link reçoit vos nom, adresse e-mail, adresse de facturation et moyen de paiement pour
+          encaisser le paiement, calculer la TVA et vous envoyer reçu et facture, selon sa propre politique de
+          confidentialité. Vos données bancaires ne sont jamais transmises ni conservées par le site.
         </li>
         <li>
           <strong>Les annonces par e-mail</strong> : seulement si vous avez coché la case prévue dans votre espace
@@ -66,7 +67,7 @@ export default function Confidentialite() {
         <li>Vercel (hébergement du site ; fichiers des expériences stockés à Paris) ;</li>
         <li>Clerk (comptes et connexion) ;</li>
         <li>Neon (base de données des achats et des accès, hébergée à Francfort) ;</li>
-        <li>Stripe (paiement) ;</li>
+        <li>Stripe et Link (paiement, TVA, reçus et factures) ;</li>
         <li>Resend (envoi des e-mails).</li>
       </ul>
       <p>

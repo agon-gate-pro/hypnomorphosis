@@ -1,11 +1,12 @@
 import "server-only";
 
 import { auth } from "@clerk/nextjs/server";
-import { eq } from "drizzle-orm";
+import { and, eq, isNull } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 
 // Accès d'un compte aux expériences payantes, calculés à partir de ses lignes dans la base (achat, renouvellement ou
-// accès offert ; une ligne sans fin, ou avec une fin dans le futur, ouvre l'expérience).
+// accès offert ; une ligne commencée, sans fin ou avec une fin dans le futur, ouvre l'expérience). Une ligne peut
+// commencer dans le futur : achat sans renonciation au droit de rétractation, ouvert à la fin du délai de 14 jours.
 
 const jour = 24 * 60 * 60 * 1000;
 const unAn = 365 * jour;
@@ -22,13 +23,16 @@ export type Situation = {
   achetee: boolean;
   // achetée, avec une fin dans moins de 30 jours ou déjà passée
   prolongeable: boolean;
+  // pas encore ouverte : date d'ouverture d'une ligne à venir (achat sans renonciation, fin du délai de rétractation)
+  ouvertureLe: Date | null;
 };
 
 export async function situationsDu(clerkUserId: string, maintenant = new Date()): Promise<Map<string, Situation>> {
   const lignes = await db
-    .select({ experience: schema.acces.experience, origine: schema.acces.origine, fin: schema.acces.fin })
+    .select({ experience: schema.acces.experience, origine: schema.acces.origine, debut: schema.acces.debut, fin: schema.acces.fin })
     .from(schema.acces)
-    .where(eq(schema.acces.clerkUserId, clerkUserId));
+    // une ligne remboursée (rétractation, litige perdu) n'ouvre plus rien : l'expérience revient dans les suggestions
+    .where(and(eq(schema.acces.clerkUserId, clerkUserId), isNull(schema.acces.rembourseLe)));
 
   const parExperience = new Map<string, typeof lignes>();
   for (const l of lignes) parExperience.set(l.experience, [...(parExperience.get(l.experience) ?? []), l]);
@@ -37,10 +41,12 @@ export async function situationsDu(clerkUserId: string, maintenant = new Date())
   for (const [experience, ls] of parExperience) {
     const sansFin = ls.some((l) => l.fin === null);
     const fin = sansFin ? null : new Date(Math.max(...ls.map((l) => l.fin!.getTime())));
-    const ouverte = fin === null || fin > maintenant;
+    const ouverte = ls.some((l) => l.debut <= maintenant && (l.fin === null || l.fin > maintenant));
+    const aVenir = ls.filter((l) => l.debut > maintenant).map((l) => l.debut.getTime());
+    const ouvertureLe = !ouverte && aVenir.length > 0 ? new Date(Math.min(...aVenir)) : null;
     const achetee = ls.some((l) => l.origine !== "offert");
-    const prolongeable = achetee && fin !== null && fin.getTime() - maintenant.getTime() < fenetreProlongation;
-    situations.set(experience, { experience, ouverte, fin, achetee, prolongeable });
+    const prolongeable = achetee && !ouvertureLe && fin !== null && fin.getTime() - maintenant.getTime() < fenetreProlongation;
+    situations.set(experience, { experience, ouverte, fin, achetee, prolongeable, ouvertureLe });
   }
   return situations;
 }

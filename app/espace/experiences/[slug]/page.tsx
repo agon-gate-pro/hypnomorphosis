@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { auth } from "@clerk/nextjs/server";
 import EnTete from "@/components/EnTete";
 import PiedDePage from "@/components/PiedDePage";
@@ -19,7 +19,10 @@ export default async function MonExperience({ params }: PageProps<"/espace/exper
   await auth.protect();
   const situations = await situationsDuCompte();
   const acces = [...situations.values()].filter((s) => s.ouverte).map((s) => s.experience);
-  const e = experienceOuverte((await params).slug, acces);
+  const slug = (await params).slug;
+  // payée, pas encore ouverte (délai de rétractation) : Mon espace affiche la date d'ouverture
+  if (situations.get(slug)?.ouvertureLe) redirect("/espace");
+  const e = experienceOuverte(slug, acces);
   if (!e?.contenus) notFound();
   const situation = situations.get(e.slug);
   const fichier = (nom: string) => `/espace/experiences/${e.slug}/fichiers/${nom}`;

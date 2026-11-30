@@ -5,23 +5,37 @@ import { metaPage, societe } from "@/lib/site";
 
 export const metadata: Metadata = metaPage({
   titre: "Conditions générales de vente · HypnoMorphosis",
-  description: "Conditions de vente des expériences HypnoMorphosis : prix, paiement, accès d’un an, absence de droit de rétractation.",
+  description: "Conditions de vente des expériences HypnoMorphosis : prix, paiement, accès d’un an, droit de rétractation.",
   chemin: "/cgv",
 });
 
 // Vente de contenus numériques par une société espagnole à des particuliers, surtout francophones.
-// L'article sur la rétractation suit la spécification (section 5) : directive 2011/83/UE, article 16 m).
+// Paiement par Stripe Managed Payments depuis le 2026-11-30 (article 1) : PHI reste le vendeur, Sold Through Link, LLC
+// encaisse, gère la TVA du pays de la cliente, les reçus, les factures et les questions de paiement.
+// Rétractation (article 7) : délai de 14 jours ; renonciation facultative par case à cocher (directive 2011/83/UE,
+// article 16 m) ; sans elle, l'expérience s'ouvre à la fin du délai. Modèle de formulaire : annexe I B de la directive.
 export default function Cgv() {
   return (
-    <PageLegale titre="Conditions générales de vente" miseAJour="13 novembre 2026">
-      <h2>1. Le vendeur</h2>
+    <PageLegale titre="Conditions générales de vente" miseAJour="30 novembre 2026">
+      <h2>1. Le vendeur et le paiement</h2>
       <p>
         Les expériences HypnoMorphosis sont vendues par {societe.raisonSociale} ({societe.sigle}), {societe.adresse}, CIF{" "}
         {societe.cif} (voir les <Link href="/mentions-legales">mentions légales</Link>). Contact : <Contact email={societe.email} /> ou
-        le <Link href="/contact">formulaire de contact</Link>.
+        le <Link href="/contact">formulaire de contact</Link>. Le vendeur est responsable envers vous des expériences : leur
+        contenu, leur accès, leur conformité à leur description et le traitement de vos réclamations.
       </p>
       <p>
-        Ces conditions s’appliquent à tout achat sur le site. Elles sont acceptées en cochant la case prévue avant le paiement.
+        Le paiement est géré par Sold Through Link, LLC (« Link »), société du groupe Stripe, qui fournit au vendeur le service
+        Stripe Managed Payments ; votre commande est indiquée « Sold through Link ». Link encaisse le paiement, qui apparaît
+        sur votre relevé sous la forme « LINK.COM* » suivie du nom de la boutique, calcule, perçoit et reverse la TVA ou la
+        taxe applicable dans votre pays, vous envoie votre reçu et votre facture, et répond aux questions sur le paiement. Ces
+        opérations relèvent des{" "}
+        <a href="https://stripe.com/fr/legal/consumer#sold-through-link-terms" target="_blank" rel="noopener">conditions de Link</a>{" "}
+        (« Sold Through Link Terms »), présentées sur la page de paiement.
+      </p>
+      <p>
+        Les présentes conditions s’appliquent à tout achat sur le site. Elles sont acceptées en cochant la case prévue avant le
+        paiement.
       </p>
 
       <h2>2. Les expériences</h2>
@@ -46,26 +60,34 @@ export default function Cgv() {
 
       <h2>4. Les prix</h2>
       <p>
-        Les prix sont indiqués en euros, toutes taxes comprises (TVA espagnole de 21 % incluse). Le prix applicable est celui
-        affiché au moment de la commande. Des codes promotionnels peuvent être proposés ponctuellement ; ils se saisissent sur la
-        page de paiement.
+        Les prix sont indiqués en euros, toutes taxes comprises : la TVA ou la taxe applicable dans votre pays est incluse.
+        Elle est calculée sur la page de paiement d’après votre adresse de facturation. Selon votre pays, cette page peut vous
+        proposer de payer dans votre monnaie. Le prix applicable est celui affiché au moment de la commande. Des codes
+        promotionnels peuvent être proposés ponctuellement ; ils se saisissent sur la page de paiement.
       </p>
 
       <h2>5. Commande et paiement</h2>
       <ul>
         <li>Sur la fiche de l’expérience, vous cliquez sur « Acheter cette expérience » depuis votre compte.</li>
-        <li>Vous acceptez les présentes conditions et demandez l’accès immédiat à l’expérience (article 7).</li>
         <li>
-          Vous payez sur la page sécurisée de notre prestataire de paiement, Stripe. Vos données bancaires sont traitées par
-          Stripe et ne sont jamais conservées par le site.
+          Vous cochez la case par laquelle vous confirmez avoir 18 ans ou plus et accepter les présentes conditions. Vous
+          pouvez aussi demander l’accès immédiat à l’expérience, en cochant une seconde case facultative (article 7).
         </li>
-        <li>Le paiement confirmé, l’expérience s’ouvre dans votre espace personnel.</li>
+        <li>
+          Vous payez sur la page sécurisée de Link (article 1). Vos données bancaires sont traitées par Stripe et Link et ne
+          sont jamais conservées par le site.
+        </li>
+        <li>
+          Le paiement confirmé, l’expérience s’ouvre dans votre espace personnel : tout de suite si vous avez demandé l’accès
+          immédiat, sinon à la fin du délai de rétractation (article 7).
+        </li>
       </ul>
 
       <h2>6. Accès et durée</h2>
       <p>
-        L’accès à une expérience achetée est ouvert immédiatement après le paiement, <strong>pour une durée d’un an</strong>. Au
-        terme de cette année, l’accès peut être prolongé d’un an pour 5,99 € TTC.
+        L’accès à une expérience achetée est ouvert <strong>pour une durée d’un an</strong> à compter de son ouverture : dès le
+        paiement confirmé si vous avez demandé l’accès immédiat, sinon à la fin du délai de rétractation (article 7). Au terme
+        de cette année, l’accès peut être prolongé d’un an pour 5,99 € TTC.
       </p>
       <p>
         L’expérience est réservée à l’usage personnel et privé de la personne qui l’a achetée. Il est interdit de copier, de
@@ -77,18 +99,48 @@ export default function Cgv() {
         maintenance.
       </p>
 
-      <h2>7. Absence de droit de rétractation</h2>
+      <h2>7. Droit de rétractation</h2>
       <p>
-        Un achat à distance ouvre en principe un délai de 14 jours pour changer d’avis. Ce droit ne s’applique pas aux contenus
-        numériques fournis immédiatement, lorsque le client a donné son accord exprès pour cette exécution immédiate et a reconnu
-        perdre son droit de rétractation (article 16, point m, de la directive 2011/83/UE ; article 103, point m, de la loi
-        espagnole de défense des consommateurs ; article L221-28, 13°, du Code de la consommation français).
+        Vous disposez d’un délai de <strong>14 jours</strong> pour vous rétracter d’un achat ou d’une prolongation, sans avoir à
+        vous justifier ni à payer de pénalité. Le délai court à compter du jour de votre commande, qui n’est pas compté, et
+        expire à la fin du quatorzième jour.
       </p>
+
+      <h3>Si vous demandez l’accès immédiat</h3>
       <p>
-        <strong>Avant chaque paiement, vous cochez une case par laquelle vous demandez l’accès immédiat à l’expérience et
-        reconnaissez perdre votre droit de rétractation dès cet accès.</strong> Sans cette case, le paiement n’est pas possible.
-        Cet accord est conservé avec votre achat et rappelé dans l’e-mail de confirmation.
+        Avant le paiement, une case facultative, jamais cochée d’avance, vous permet de demander l’accès immédiat à
+        l’expérience et de reconnaître que vous perdez votre droit de rétractation dès cet accès. Si vous la cochez,
+        l’expérience s’ouvre dès le paiement confirmé et vous ne pouvez plus vous rétracter (article 16, point m, de la
+        directive 2011/83/UE ; article 103, point m, de la loi espagnole de défense des consommateurs ; article L221-28, 13°,
+        du Code de la consommation français). Cet accord est conservé avec votre achat et rappelé dans l’e-mail de
+        confirmation.
       </p>
+
+      <h3>Si vous ne la cochez pas</h3>
+      <p>
+        Vous gardez votre droit de rétractation. L’expérience ne s’ouvre dans votre espace qu’à la fin du délai de 14 jours ;
+        la date d’ouverture est indiquée après le paiement, dans votre espace et dans l’e-mail de confirmation, et un e-mail
+        vous prévient le jour venu.
+      </p>
+
+      <h3>Comment vous rétracter</h3>
+      <p>
+        Informez-nous de votre décision avant la fin du délai, par une déclaration claire : par e-mail à{" "}
+        <Contact email={societe.email} /> ou par le <Link href="/contact">formulaire de contact</Link>. Vous pouvez utiliser le
+        modèle ci-dessous, sans obligation. Nous vous remboursons la totalité du prix payé au plus tard 14 jours après avoir
+        reçu votre demande, par le moyen de paiement utilisé lors de l’achat, sans frais. L’expérience ne s’ouvre pas.
+      </p>
+      <blockquote>
+        <p>
+          À l’attention de {societe.raisonSociale}, {societe.adresse}
+          {societe.email ? <>, {societe.email}</> : null} :
+        </p>
+        <p>
+          Je vous notifie par la présente ma rétractation du contrat portant sur l’expérience HypnoMorphosis suivante :
+          [titre de l’expérience], commandée le [date].
+        </p>
+        <p>Nom : [votre nom]. Adresse e-mail du compte : [votre adresse]. Date : [date].</p>
+      </blockquote>
 
       <h2>8. Avertissement santé</h2>
       <p>

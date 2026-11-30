@@ -89,44 +89,26 @@ Le catalogue reste prévu pour évoluer : une expérience est une fiche en base 
 ## 5. Achat et accès automatique
 
 1. Le client clique sur « Acheter » depuis une fiche expérience.
-2. Avant de payer, il coche la case obligatoire de renonciation au droit de rétractation (voir ci-dessous).
+2. Avant de payer, il coche la case obligatoire (majorité et CGV) et, s'il veut accéder tout de suite à l'expérience, la case facultative de renonciation au droit de rétractation (voir ci-dessous).
 3. Il paie sur la page de paiement sécurisée Stripe (carte bancaire, Apple Pay, Google Pay), sur le compte Stripe que Bérénice possède déjà.
 4. Le paiement confirmé, le site crée son compte s'il n'en a pas et lui ouvre l'accès à l'expérience.
 5. Il reçoit un e-mail de confirmation avec un petit mot de bienvenue, le lien vers son espace, sa facture et la confirmation de sa renonciation.
 
 Tout se fait sans intervention de Bérénice.
 
-### Renonciation au droit de rétractation
+### Droit de rétractation
 
-Validé par Bérénice : le client coche une case pour confirmer qu'il a pris connaissance des conditions et qu'il les accepte.
+**Mis à jour le 2026-11-30.** Un achat en ligne ouvre un délai de 14 jours pour changer d'avis et être remboursé (directive 2011/83/UE, article 9 ; article L221-18 du Code de la consommation ; article 102 du TRLGDCU espagnol). La cliente choisit avant le paiement :
 
-Un achat en ligne ouvre normalement un délai de 14 jours pour changer d'avis et être remboursé. Les contenus numériques fournis immédiatement en sont exclus, à trois conditions cumulatives. La règle vient d'une directive européenne (2011/83/UE, article 16) : elle est la même en France (article L221-28 13° du Code de la consommation) et en Espagne, où est rattachée l'activité. Si l'une des conditions manque, le client peut se faire rembourser, et le délai passe à 12 mois si l'information sur la rétractation n'a pas été donnée.
+1. **Case obligatoire** : « J'ai 18 ans ou plus et j'accepte les conditions générales de vente. » Le bouton de paiement reste inactif tant qu'elle n'est pas cochée.
+2. **Case facultative**, jamais cochée par défaut : « Je souhaite accéder à mon expérience dès mon paiement validé. Je demande donc l'exécution immédiate du contrat et je reconnais perdre mon droit de rétractation dès cet accès. » Cochée, l'expérience s'ouvre dès le paiement et le droit de rétractation est perdu (article 16 m de la directive, L221-28 13°). Le site garde la date et l'heure de l'accord ; l'e-mail de confirmation le reprend (support durable).
+3. **Sans la case facultative**, un avertissement s'affiche : l'expérience ne s'ouvrira qu'à la fin du délai légal de 14 jours. Elle s'ouvre le 15e jour après la commande (le jour de la commande ne compte pas), pour un an ; la date est donnée après le paiement, dans Mon espace et dans l'e-mail de confirmation, et un e-mail prévient le jour de l'ouverture.
 
-1. **Accord exprès avant le paiement** : une case à cocher, jamais cochée par défaut, sans laquelle le bouton de paiement reste inactif. Texte en place : « J'ai 18 ans ou plus, j'accepte les conditions générales de vente. Je demande l'accès immédiat à mon expérience et je reconnais perdre mon droit de rétractation dès cet accès. »
-2. **Confirmation sur un support durable** : l'e-mail de confirmation d'achat reprend cet accord.
-3. **Information dans les CGV** : un article dédié à l'absence de droit de rétractation pour les expériences.
-
-Le site enregistre la date et l'heure de l'accord pour chaque achat, comme preuve en cas de contestation. La page de paiement Stripe ne propose qu'une case d'acceptation des conditions générales : la case de renonciation est donc affichée sur le site, avant l'envoi vers Stripe.
-
-Cette exclusion ne couvre pas tout : un contenu inaccessible ou défectueux reste à remplacer ou à rembourser, et un client peut toujours contester un paiement auprès de sa banque. L'expérience découverte, gratuite, n'est pas concernée.
+Les CGV (article 7) expliquent les deux cas et la façon de se rétracter, avec le modèle de formulaire. Une rétractation se traite par un remboursement dans Stripe : le site ferme alors l'accès de lui-même (ou ne l'ouvre jamais s'il attendait la fin du délai), comme pour un remboursement accordé par Link ou un litige perdu. Avec Managed Payments, Link peut aussi rembourser une cliente qui a coché la case (risque accepté). L'expérience découverte, gratuite, n'est pas concernée.
 
 ### Factures et TVA
 
-**Mis à jour le 2026-10-28, en attente de la réponse de Cédric.** Le site ne produit pas de factures lui-même. En Espagne, les factures (même simplifiées, sans nom ni adresse de la cliente, sous 400 €) devront passer par un logiciel conforme Verifactu à partir de 2027 (date à confirmer). Proposition envoyée à Bérénice :
-
-- Stripe encaisse le paiement et envoie automatiquement un reçu à l'acheteuse (option des réglages Stripe, rien à développer) ;
-- Cédric établit les factures avec son propre logiciel, à partir de la liste des ventes téléchargée depuis le tableau de bord Stripe (rien à développer sur le site non plus) ;
-- pas de lien vers des factures dans l'espace client.
-
-**TVA au lancement** : Bérénice facture l'IVA à 21 % (mail du 2026-10-28). Le site part sur un **taux unique de 21 %, compris dans les prix affichés TTC** (49 €), sans calcul selon le pays de la cliente. Hors UE, l'IVA espagnole n'est en principe pas due : l'appliquer quand même coûte un peu à Bérénice, sans autre conséquence. À surveiller par Cédric : au-delà de 10 000 € de ventes par an à des particuliers d'autres pays de l'UE, la TVA du pays de chaque cliente s'applique (guichet OSS), et Stripe Tax deviendrait utile.
-
-**Point à éclaircir avec Cédric** : l'activité est rattachée à une société en Espagne (celle du mari de Bérénice), pas à une micro-entreprise française. Les mentions de facture et la TVA suivent donc les règles espagnoles et européennes :
-
-- mentions de la société sur la facture (raison sociale, adresse, numéro fiscal, numéro de TVA intracommunautaire) ;
-- pour la vente de contenus numériques à des particuliers dans l'Union européenne, la TVA est en principe celle du pays du client au-delà d'un seuil de ventes européennes, avec une déclaration unique possible (guichet OSS) ;
-- pour les clients hors Union européenne (Suisse, Canada, etc.), les règles dépendent du pays.
-
-Stripe peut calculer la TVA selon le pays du client (Stripe Tax, payant). Le choix dépend de la situation de la société : à décider avec Cédric ou le comptable de la société, avant d'activer les paiements réels.
+**Mis à jour le 2026-11-30 : Stripe Managed Payments.** La vente reste celle de la société de Bérénice, mais le paiement est géré par Sold Through Link, LLC (groupe Stripe) : Link encaisse, calcule, perçoit et reverse la TVA du pays de chaque cliente (plus de 80 pays), et envoie reçus et factures en son nom. Les prix restent affichés TTC (49 €), la taxe étant comprise. Rien à facturer à part : Cédric n'établit plus de factures pour ces ventes. Le site ne produit aucune facture.
 
 ## 6. Expérience découverte gratuite
 

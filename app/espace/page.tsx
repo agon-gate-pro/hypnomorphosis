@@ -21,7 +21,8 @@ export default async function Espace() {
   const prenom = utilisatrice?.firstName?.trim();
   const annonces = utilisatrice?.privateMetadata.annonces as ChoixAnnonces | undefined;
   const situations = await situationsDuCompte();
-  // la découverte, les expériences ouvertes, et celles dont l'accès acheté a pris fin (à prolonger)
+  // la découverte, les expériences ouvertes, celles qui s'ouvriront à la fin du délai de rétractation, et celles dont
+  // l'accès acheté a pris fin (à prolonger)
   const miennes = experiences.filter((e) => e.prix === null || situations.get(e.slug)?.ouverte || situations.get(e.slug)?.achetee);
   // une expérience déjà ouverte ou achetée ne figure plus dans les suggestions
   const aDecouvrir = experiencesADecouvrir().filter((e) => !situations.has(e.slug));
@@ -47,7 +48,9 @@ export default async function Espace() {
           <ul className="espace-liste">
             {miennes.map((e) => {
               const s = situations.get(e.slug);
-              const terminee = s !== undefined && !s.ouverte;
+              // payée sans renonciation au droit de rétractation : s'ouvre à la fin du délai de 14 jours
+              const enAttente = s?.ouvertureLe ?? null;
+              const terminee = s !== undefined && !s.ouverte && !enAttente;
               const lienProlonger = <Link className={terminee ? "btn btn-plein" : "btn btn-trait"} href={`/espace/prolonger/${e.slug}`}>Prolonger d’un an · {prolongation.prix}</Link>;
               return (
               <li key={e.slug} className={terminee ? "espace-carnet terminee" : "espace-carnet"}>
@@ -55,7 +58,7 @@ export default async function Espace() {
                   <Image src={e.couverture} alt="" fill sizes="140px" />
                 </div>
                 <div className="espace-carnet-texte">
-                  <span className="caps">{e.prix === null ? "Offerte" : terminee ? "Accès terminé" : "Expérience"} · {e.duree}</span>
+                  <span className="caps">{e.prix === null ? "Offerte" : terminee ? "Accès terminé" : enAttente ? "Bientôt ouverte" : "Expérience"} · {e.duree}</span>
                   <h3>{e.titre}</h3>
                   <p>{e.resume}</p>
                   <div className="formats">
@@ -63,7 +66,14 @@ export default async function Espace() {
                     <span><Icone nom="carnet" />Carnet à imprimer</span>
                     <span><Icone nom="ecran" />Sur tablette</span>
                   </div>
-                  {terminee && s.fin ? (
+                  {enAttente ? (
+                    <>
+                      <p className="fin-acces">
+                        Votre expérience s’ouvrira le {dateLongue(enAttente)}, à la fin de votre délai légal de rétractation de 14 jours.
+                      </p>
+                      <span className="btn btn-plein inactif" aria-disabled="true">Ouverture le {dateLongue(enAttente)}</span>
+                    </>
+                  ) : terminee && s.fin ? (
                     <>
                       <p className="fin-acces">Votre accès a pris fin le {dateLongue(s.fin)}. Prolongez-le d’un an pour retrouver votre carnet et vos audios.</p>
                       {lienProlonger}
