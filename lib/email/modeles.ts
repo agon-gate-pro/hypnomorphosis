@@ -93,7 +93,7 @@ export function emailOuverture(a: { prenom: string | null | undefined; experienc
 
 // Après un remboursement total (rétractation, remboursement accordé par Link, geste commercial) : le paiement est rendu
 // et l'accès qu'il ouvrait est fermé, ou ne s'ouvrira pas s'il attendait la fin du délai. Pas de délai bancaire promis :
-// il dépend de la banque et de Link. Texte d'Agon Gate, à faire valider par Bérénice.
+// il dépend de la banque et de Link. Texte d'Agon Gate, validé par Bérénice (2026-12-02).
 export function emailRemboursement(a: { prenom: string | null | undefined; experience: Experience; montantCentimes: number | null; prolongation: boolean; pasEncoreOuvert: boolean }): ContenuEmail {
   const { experience: e } = a;
   const montant = a.montantCentimes !== null ? ` de ${euros(a.montantCentimes)}` : "";
