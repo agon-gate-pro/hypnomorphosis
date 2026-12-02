@@ -1,6 +1,8 @@
 // Offre ou retire l'accès à des expériences payantes, dans la table `acces` de la base (lib/db/schema.ts).
 // Lit CLERK_SECRET_KEY et DATABASE_URL_UNPOOLED dans .env.local sans les afficher : agit donc sur l'instance Clerk
-// et la base de ce fichier.
+// et la base de ce fichier. ACCES_ENV=<fichier> lit un autre fichier, par exemple les clés de production :
+//   vercel env pull --environment=production .env.production.local
+//   ACCES_ENV=.env.production.local node outils/acces-experience.cjs <email> ...
 //   node outils/acces-experience.cjs <email>                          affiche les accès du compte
 //   node outils/acces-experience.cjs <email> le-noeud,apres-nous      offre ces expériences, sans limite
 //   node outils/acces-experience.cjs <email> le-noeud 2027-11-13      offre jusqu'à cette date (passée : accès expiré)
@@ -8,11 +10,12 @@
 const fs = require("fs");
 const { Client } = require("pg");
 
+const fichierEnv = process.env.ACCES_ENV || ".env.local";
 const env = Object.fromEntries(
-  fs.readFileSync(".env.local", "utf8").split(/\r?\n/).filter((l) => /^[A-Z_]+=/.test(l))
+  fs.readFileSync(fichierEnv, "utf8").split(/\r?\n/).filter((l) => /^[A-Z_]+=/.test(l))
     .map((l) => [l.slice(0, l.indexOf("=")), l.slice(l.indexOf("=") + 1).replace(/^"|"$/g, "")]),
 );
-for (const nom of ["CLERK_SECRET_KEY", "DATABASE_URL_UNPOOLED"]) if (!env[nom]) throw new Error(`${nom} absent de .env.local`);
+for (const nom of ["CLERK_SECRET_KEY", "DATABASE_URL_UNPOOLED"]) if (!env[nom]) throw new Error(`${nom} absent de ${fichierEnv}`);
 
 async function compteClerk(email) {
   const reponse = await fetch(`https://api.clerk.com/v1/users?email_address=${encodeURIComponent(email)}`, {
