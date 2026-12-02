@@ -91,6 +91,33 @@ export function emailOuverture(a: { prenom: string | null | undefined; experienc
   };
 }
 
+// Après un remboursement total (rétractation, remboursement accordé par Link, geste commercial) : le paiement est rendu
+// et l'accès qu'il ouvrait est fermé, ou ne s'ouvrira pas s'il attendait la fin du délai. Pas de délai bancaire promis :
+// il dépend de la banque et de Link. Texte d'Agon Gate, à faire valider par Bérénice.
+export function emailRemboursement(a: { prenom: string | null | undefined; experience: Experience; montantCentimes: number | null; prolongation: boolean; pasEncoreOuvert: boolean }): ContenuEmail {
+  const { experience: e } = a;
+  const montant = a.montantCentimes !== null ? ` de ${euros(a.montantCentimes)}` : "";
+  const effet = a.prolongation
+    ? `La prolongation d’un an de votre accès à ${nom(e)} est donc annulée.`
+    : a.pasEncoreOuvert
+      ? `${nom(e)} ne s’ouvrira donc pas dans votre espace.`
+      : `Votre accès à ${nom(e)} est donc fermé.`;
+  return {
+    sujet: `${nom(e)} : votre remboursement est effectué`,
+    titre: bonjour(a.prenom, "Bonjour"),
+    blocs: [
+      { type: "p", texte: `Votre ${a.prolongation ? "prolongation" : "achat"} a été remboursé${a.prolongation ? "e" : ""} : le paiement${montant} vous est rendu sur le moyen de paiement utilisé. ${effet}` },
+      { type: "p", texte: "Le montant apparaît sur votre compte dans un délai qui dépend de votre banque, en général quelques jours." },
+      a.prolongation
+        ? { type: "p", texte: "Votre accès en cours n’est pas modifié : vous le retrouvez dans votre espace jusqu’à sa date de fin." }
+        : { type: "p", texte: `Votre espace reste ouvert, avec l’expérience découverte. Si vous changez d’avis, ${nom(e)} reste disponible à l’achat.` },
+    ],
+    bouton: { libelle: "Mon espace", chemin: "/espace" },
+    piedDePage: piedAchat,
+    signature: ["À bientôt,", "Bérénice", "HypnoMorphosis"],
+  };
+}
+
 // Quinze jours avant la fin d'un accès acheté : rappel, avec la prolongation d'un an
 export function emailRappelFin(a: { prenom: string | null | undefined; experience: Experience; fin: Date }): ContenuEmail {
   const { experience: e } = a;

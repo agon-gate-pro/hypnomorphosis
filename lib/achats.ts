@@ -6,7 +6,7 @@ import type Stripe from "stripe";
 import { periodeProlongation, situationsDu } from "@/lib/acces";
 import { finDelaiRetractation } from "@/lib/dates";
 import { db, schema } from "@/lib/db";
-import { envoyerConfirmationAchat } from "@/lib/email/automatiques";
+import { envoyerConfirmationAchat, envoyerRemboursement } from "@/lib/email/automatiques";
 import { experience } from "@/lib/experiences";
 import { stripe } from "@/lib/stripe";
 
@@ -71,8 +71,9 @@ export async function enregistrerAchat(session: Stripe.Checkout.Session): Promis
 // ou litige perdu : la ligne d'accès payée par ce paiement est marquée remboursée et n'ouvre plus rien (lib/acces.ts),
 // qu'elle soit déjà ouverte ou en attente de la fin du délai. Appelée par le webhook (charge.refunded,
 // charge.dispute.closed). Un remboursement partiel ne change rien. Le lien se fait par le PaymentIntent : la session
-// Checkout qui l'a créé porte l'identifiant gardé dans `acces.stripe_session_id`.
-export async function enregistrerRemboursement(paymentIntent: string | null, motif: string): Promise<void> {
+// Checkout qui l'a créé porte l'identifiant gardé dans `acces.stripe_session_id`. Après un remboursement (pas un litige
+// perdu, où la cliente a elle-même contesté le paiement auprès de sa banque), un e-mail la prévient que l'accès est fermé.
+export async function enregistrerRemboursement(paymentIntent: string | null, motif: "remboursement" | "litige perdu"): Promise<void> {
   if (!paymentIntent) return;
   const { data: sessions } = await stripe().checkout.sessions.list({ payment_intent: paymentIntent, limit: 1 });
   const session = sessions[0];
@@ -84,6 +85,7 @@ export async function enregistrerRemboursement(paymentIntent: string | null, mot
     .update(schema.acces)
     .set({ rembourseLe: new Date() })
     .where(and(eq(schema.acces.stripeSessionId, session.id), isNull(schema.acces.rembourseLe)))
-    .returning({ id: schema.acces.id });
+    .returning();
+  if (motif === "remboursement") for (const ligne of lignes) after(() => envoyerRemboursement(ligne));
   console.log(`Accès clos après ${motif}`, session.id, lignes.length ? "ligne marquée remboursée" : "déjà fait ou ligne absente");
 }

@@ -6,7 +6,7 @@ import { alias } from "drizzle-orm/pg-core";
 import { db, schema } from "@/lib/db";
 import { experience } from "@/lib/experiences";
 import { envoyerEmail } from "./envoi";
-import { emailBienvenue, emailConfirmationAchat, emailOuverture, emailRappelFin, emailSoutien } from "./modeles";
+import { emailBienvenue, emailConfirmationAchat, emailOuverture, emailRappelFin, emailRemboursement, emailSoutien } from "./modeles";
 
 // Déclenchement des e-mails automatiques. Chaque e-mail a une référence unique (le compte, ou la ligne d'accès) :
 // un même événement reçu deux fois n'envoie qu'un e-mail.
@@ -37,6 +37,27 @@ export async function envoyerConfirmationAchat(ligne: Ligne, emailStripe: string
     reference: ligne.id,
     clerkUserId: ligne.clerkUserId,
     contenu: emailConfirmationAchat({ prenom, experience: e, montantCentimes: ligne.montantCentimes, debut: ligne.debut, fin: ligne.fin, renonciationLe: ligne.renonciationLe, ouvertureDifferee, prolongation: ligne.origine === "renouvellement" }),
+  });
+}
+
+// Remboursement total enregistré (lib/achats.ts) : la ligne d'accès vient d'être marquée remboursée. Une fois par ligne.
+export async function envoyerRemboursement(ligne: Ligne) {
+  const e = experience(ligne.experience);
+  if (!e) return;
+  const { email, prenom } = await coordonnees(ligne.clerkUserId);
+  if (!email) return;
+  await envoyerEmail({
+    a: email,
+    type: "remboursement",
+    reference: ligne.id,
+    clerkUserId: ligne.clerkUserId,
+    contenu: emailRemboursement({
+      prenom,
+      experience: e,
+      montantCentimes: ligne.montantCentimes,
+      prolongation: ligne.origine === "renouvellement",
+      pasEncoreOuvert: ligne.debut > (ligne.rembourseLe ?? new Date()),
+    }),
   });
 }
 
