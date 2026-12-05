@@ -156,7 +156,7 @@ L'instance de production correspond à l'environnement Production de Vercel ; l'
 - [x] Un vrai achat à 49 € depuis un compte client, puis remboursement depuis Stripe ; e-mail de confirmation reçu, avec la renonciation (Madus, 2026-12-05).
 - [ ] Parcours complet avec Playwright, mobile et PC ; icône, titre et aperçu de partage des pages principales.
 - [ ] Aucun « à compléter » ni texte de test ; liens des réseaux et adresse de contact corrects.
-- [ ] Google Search Console et Bing Webmaster Tools : sitemap `https://hypnomorphosis.com/sitemap.xml`.
+- [x] Google Search Console et Bing Webmaster Tools : sitemap `https://hypnomorphosis.com/sitemap.xml` (Madus, 2026-12-05 ; Bing : sélectionner le site hypnomorphosis.com avant d'envoyer, sinon « Feed url is not part of the site »).
 
 ### Après la mise en ligne
 
