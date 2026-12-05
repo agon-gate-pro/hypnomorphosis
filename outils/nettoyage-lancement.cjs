@@ -6,6 +6,7 @@
 // les environnements jusqu'au lancement).
 //   node outils/nettoyage-lancement.cjs 2026-11-17          compte ce qui a été créé avant le 17 novembre 2026
 //   node outils/nettoyage-lancement.cjs 2026-11-17 --yes    l'efface
+//   node outils/nettoyage-lancement.cjs 2026-12-02T18:00Z    avant 18 h 00 UTC le 2 décembre
 const fs = require("fs");
 const { Client } = require("pg");
 
@@ -17,9 +18,11 @@ if (!env.DATABASE_URL_UNPOOLED) throw new Error("DATABASE_URL_UNPOOLED absent de
 
 (async () => {
   const [dateTexte, confirmation] = process.argv.slice(2);
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(dateTexte ?? "")) return console.log("usage : node outils/nettoyage-lancement.cjs AAAA-MM-JJ [--yes]");
-  // minuit à Paris (UTC+1 en hiver, +2 en été : la marge d'une heure ne gêne pas pour des données de test)
-  const avant = new Date(`${dateTexte}T00:00:00+01:00`);
+  if (!/^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?Z)?$/.test(dateTexte ?? ""))
+    return console.log("usage : node outils/nettoyage-lancement.cjs AAAA-MM-JJ[THH:MMZ] [--yes]");
+  // date seule : minuit à Paris (UTC+1 en hiver, +2 en été : la marge d'une heure ne gêne pas pour des données de test) ;
+  // date et heure UTC (ex. 2026-12-02T18:00Z) quand des comptes de production ont été créés le même jour que des tests
+  const avant = new Date(dateTexte.includes("T") ? dateTexte : `${dateTexte}T00:00:00+01:00`);
 
   const base = new Client({ connectionString: env.DATABASE_URL_UNPOOLED.replace(/sslmode=(require|prefer|verify-ca)\b/, "sslmode=verify-full") });
   await base.connect();
